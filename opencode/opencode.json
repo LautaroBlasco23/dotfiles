@@ -1,5 +1,9 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "plan": { "mode": "primary" },
+    "orchestrate": { "mode": "primary" }
+  },
   "providers": {
     "opencode-go": {
       "name": "OpenCode Go",
