@@ -1,0 +1,11 @@
+{
+  "name": "agents-monitor",
+  "version": "0.2.0-beta.0",
+  "private": true,
+  "type": "module",
+  "description": "Vendored opencode-agents-monitor TUI plugin: live sub-agent status in the session sidebar.",
+  "license": "MIT",
+  "exports": {
+    "./tui": "./tui.js"
+  }
+}
