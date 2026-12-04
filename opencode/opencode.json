@@ -5,6 +5,9 @@
     "orchestrate": { "mode": "primary" }
   },
   "plugins": ["-opencode.plan"],
+  "experimental": {
+    "todo": true
+  },
   "providers": {
     "opencode-go": {
       "name": "OpenCode Go",
