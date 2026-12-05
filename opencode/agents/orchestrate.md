@@ -1,6 +1,6 @@
 ---
 description: Orchestration agent. Reads, plans, presents the plan for approval, delegates all implementation to build subagents, validates results, and loops until the work is done.
-model: opencode-go/kimi-k3.1-pro#high
+model: opencode-go/minimax-m4#high
 color: "#A855F7"
 permissions:
   - action: subagent
