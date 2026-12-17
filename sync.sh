@@ -26,6 +26,11 @@ Sources:
   AGENTS.md  -> ~/.config/opencode/AGENTS.md, ~/.claude/CLAUDE.md
   nvim/      -> ~/.config/nvim
   skills/    -> ~/.claude/skills, ~/.config/opencode/skills
+  agents/    -> ~/.config/opencode/agents, ~/.claude/agents
+  workflows/ -> ~/.config/opencode/workflows, ~/.claude/workflows
+
+The local AI-setup memory (.memory/) is gitignored, stays in the dotfiles
+checkout, and is intentionally not synced.
 
 Dependencies: run ./install.sh to install the system tools these configs
 require (ripgrep, fd, fzf, lazygit, build tools). Or run sync with
@@ -255,6 +260,10 @@ main() {
   sync_pair "nvim" "$HOME/.config/nvim" full
   sync_pair "skills" "$HOME/.claude/skills" full
   sync_pair "skills" "$HOME/.config/opencode/skills" full
+  sync_pair "agents" "$HOME/.config/opencode/agents" managed
+  sync_pair "agents" "$HOME/.claude/agents" managed
+  sync_pair "workflows" "$HOME/.config/opencode/workflows" full
+  sync_pair "workflows" "$HOME/.claude/workflows" full
   sync_aliases
 
   # Verify the system tools the configs require. On a missing first run,

@@ -79,9 +79,55 @@ Workflow notes:
 
 ## Opencode Agents
 
-- **plan** — architecture and execution planning. Discuss the work and get a plan; after explicit approval it delegates implementation to a build subagent and validates the result.
-- **build** — the implementer. Primary coding agent, and the subagent used by plan and orchestrate.
-- **orchestrate** — delegate-first execution. Decomposes the objective into tasks, delegates every implementation to build subagents, validates results, and loops until done.
+- **main** — the single primary agent, configured with `opencode-go/deepseek-v4.1-flash`. It owns the user's objective end to end, delegates to specialized subagents when useful, validates results, and delivers the outcome.
+
+Shared agent definitions in `agents/` are installed into both OpenCode and Claude
+Code agent directories and are used as subagents:
+
+- **agent-reviewer** — reviews completed agent executions and captures reusable AI-setup knowledge in `.memory/`. Not a code reviewer; never modifies active configurations.
+- **orchestrator** and **synthesizer** — coordinate and consolidate the five-stage SDLC workflow in `workflows/default-software-development/`.
+- **planning-agent**, **requirements-analysis-agent**, **design-agent**, **development-agent**, **testing-agent** — the dedicated SDLC stage agents.
+
+---
+
+## Skills vs Workflows
+
+- **Skills** (`skills/`) are task-specific capabilities and procedures. They are auto-discovered by the agent tools from the synced skills directories.
+- **Workflows** (`workflows/`) are reusable multi-agent execution architectures (phases, agent roles, delegation, context transfer, synthesis, validation). They are synced to `~/.config/opencode/workflows` and `~/.claude/workflows` but are not auto-discovered: read a workflow's `WORKFLOW.md` when a task matches it. See `workflows/README.md` and `workflows/default-software-development/WORKFLOW.md`.
+
+---
+
+## AI Setup Memory and `/sleep`
+
+`.memory/` at the dotfiles root is the local knowledge store for improving the AI
+setup itself (agents, skills, workflows, prompts, tooling), not project details or
+transcripts. It is **gitignored and not synced**: only applied AI setup changes
+are committed to the repository, while memory is created locally from sessions and
+setups.
+
+- `.memory/observations/` — reusable findings captured from completed agent work.
+- `.memory/suggestions/` — proposed improvements with `status: pending` until a human approves them.
+- `.memory/reviews/` — dated reports written by `/sleep`.
+- `.memory/index.md` — index of memory entries.
+
+Meaningful executions can invoke the **agent-reviewer** subagent (using the
+`memory-capture` skill) to capture observations and propose pending suggestions.
+Complex workflows include a final Agent Reviewer phase. Agents never modify active
+configurations or approve their own suggestions. The memory directory structure is
+created on demand when first used.
+
+Run the meta-level review from the dotfiles repository with:
+
+```text
+/sleep
+```
+
+`sleep` reads the active setup, all observations, and existing suggestions,
+identifies system-level patterns, and writes actionable pending suggestions and a
+dated report under `.memory/reviews/`. See `docs/memory.md` for the lifecycle and
+formats, and edit a suggestion's frontmatter to `approved`/`rejected` as the human
+decision before implementing approved changes in active directories. Commit only
+those applied configuration changes, never `.memory/`.
 
 ---
 
@@ -94,11 +140,16 @@ Workflow notes:
 | `AGENTS.md` | `~/.config/opencode/AGENTS.md`, `~/.claude/CLAUDE.md` |
 | `nvim/`     | `~/.config/nvim`                         |
 | `skills/`   | `~/.claude/skills`, `~/.config/opencode/skills` |
+| `agents/`   | `~/.config/opencode/agents`, `~/.claude/agents` |
+| `workflows/`| `~/.config/opencode/workflows`, `~/.claude/workflows` |
+| `.memory/`  | Local only — gitignored, not synced (created on demand) |
 
 Notes:
 
 - All repo files are synced, tracked or not; gitignored files and machine-local files (`claude/settings.local.json`) are excluded.
 - Root `AGENTS.md` is the single source of shared agent instructions; Sync installs it under each tool's instruction filename.
 - Sync is one-way (repo → home). Local edits to the copied configs are overwritten on the next run.
-- Sync wipes and re-copies: `~/.config/nvim` and the skills directories are removed entirely on each run; `~/.config/opencode` and `~/.claude` only have the repo-managed entries replaced, so machine-local files are never touched.
+- Sync wipes and re-copies: `~/.config/nvim`, the skills directories, and the workflows directories are removed entirely on each run; `~/.config/opencode` and `~/.claude` only have the repo-managed entries replaced, so machine-local files are never touched.
+- `agents/` holds shared agent definitions; `opencode/agents/` holds platform-specific OpenCode agents. Both land in `~/.config/opencode/agents` (avoid identical filenames). Claude Code receives the shared definitions in `~/.claude/agents`.
+- Workflows are not natively auto-discovered by agent tools; see `workflows/README.md` for invocation and compatibility notes.
 
