@@ -103,6 +103,8 @@ Which agents, skills, workflows, prompts, or tooling could improve.
 Keep metadata consistent. Use `confidence` values such as `low`, `medium`, or
 `high`. Separate factual observations from hypotheses in the body. Check for an
 existing observation before creating a new one and update it instead of duplicating.
+For findings about agent or model usefulness, record the agent, model (configured
+or inherited), task type, and observed outcome in the Evidence section.
 
 ## Suggestions
 

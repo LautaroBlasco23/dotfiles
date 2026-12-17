@@ -14,6 +14,7 @@ name a skill — match what they mean, not the exact words they type.
 - Explain a change as a story (PR description, postmortem, ADR) → **narrative**
 - Diagram, visualization, architecture or flow chart → **diagram**
 - Presenting a list of items (files, tests, PRs, worktrees, todos) → **lists**
+- Delegating work, choosing a subagent, or creating one on the fly → **subagent-usage**
 - `/simple` or "use simple" → **simple** — explicit invocation only; never auto-load
 - `/plan-file` or "save the plan to a file" → **plan-file** — explicit invocation only; never auto-load
 - `/sleep` or "run the sleep review" → **sleep** — explicit invocation only; meta-level review of accumulated AI setup knowledge
@@ -31,6 +32,50 @@ Rules:
 - Phrasing doesn't matter: "ship this as a PR", "spin up a branch for this",
   "draft the postmortem" all count.
 - If multiple skills match, ask the user which they prefer.
+
+## Implementation Plans and Delegation
+
+Non-trivial tasks start with an **implementation plan** — the task roadmap. The
+main agent owns the plan and acts as the orchestrator: it decomposes the
+objective into ordered steps, assigns each step to an agent, delegates the work,
+then integrates and validates the result instead of doing everything itself.
+
+Create an implementation plan when the task involves multiple steps, files, or
+components; implementation, refactoring, investigation, or review work; or work
+that can be split or delegated. A trivial single-step request may skip the plan;
+when in doubt, plan.
+
+The plan must state:
+
+- objective, assumptions, constraints, and success criteria
+- ordered steps or milestones and their dependencies
+- for each step: owner agent, inputs/context, deliverable, and completion
+  criteria
+- validation and integration checks
+- Agent Reviewer capture when the work is meaningful (see AI Setup Memory)
+
+Rules:
+
+- **Load `subagent-usage` before delegating or spawning a subagent.** Search its
+  agent table first and use a matching agent when one exists. If no well-defined
+  subagent fits the step, create a focused subagent on the fly as that skill
+  describes.
+- **Delegate substantive steps.** Use subagents when a suitable agent exists or
+  can be created, when a step needs fresh or independent context, or when
+  independent steps can run in parallel. The main agent handles coordination,
+  small edits, integration, final validation, and user communication; it must
+  not do all specialist work itself.
+- Give every subagent explicit context, constraints, file ownership, completion
+  criteria, and expected output. Validate its work with evidence before
+  integrating it.
+- Update the implementation plan when findings change scope, ownership, or
+  ordering, and re-delegate affected steps instead of silently doing them.
+- Keep the plan visible in the task todo list or working artifact when
+  available.
+- When a task matches a workflow, use the workflow's phases and agents as the
+  basis for the implementation plan. The main agent may delegate lifecycle
+  coordination to the `orchestrator` subagent for complex SDLC workflows while
+  still owning the plan and final delivery.
 
 ## Understand First
 
@@ -95,7 +140,8 @@ or explicit user corrections — evaluate whether reusable AI-setup knowledge ex
 Invoke the **Agent Reviewer** subagent (or, when unavailable, follow the
 `memory-capture` skill) with execution evidence: objective, strategy,
 skills/workflows/agents used, decomposition and delegation, worker instructions and
-relevant outputs, problems and rework, orchestration/synthesizer effectiveness,
+relevant outputs, **which agents and models handled which tasks and whether they
+were effective**, problems and rework, orchestration/synthesizer effectiveness,
 validation results, outcome, and user feedback. Complex workflows must include the
 Agent Reviewer as an explicit final phase after synthesis/validation and provide
 concrete evidence, not merely a success summary. Do not run knowledge capture

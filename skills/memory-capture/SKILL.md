@@ -35,7 +35,8 @@ same boundaries: capture only reusable AI-setup knowledge.
 ## Procedure
 
 1. **Analyze the execution information.** Read the objective, strategy, agents,
-   skills/workflows used, delegation, orchestration, synthesis, validation,
+   skills/workflows used, delegation, which agents and models handled which
+   tasks and whether they were effective, orchestration, synthesis, validation,
    problems, rework, outcome, and explicit user feedback. Note evidence gaps
    instead of inventing facts.
 2. **Identify reusable findings.** Keep findings about how the AI setup worked
@@ -52,7 +53,9 @@ same boundaries: capture only reusable AI-setup knowledge.
    Markdown with YAML frontmatter: `id`, `type: observation`, `category`,
    `created_at`, `source_agent`, optional `source_workflow`, `confidence`
    (`low`/`medium`/`high`), and `tags`. Include sections: Observation, Context,
-   Evidence, Potential Impact, Related Components.
+   Evidence, Potential Impact, Related Components. For agent or model
+   effectiveness, include the agent, model (configured or inherited), task
+   type, and outcome in the Evidence section.
 6. **Create pending suggestions when justified.** For a concrete improvement,
    choose the matching category under `.memory/suggestions/` (`agents`, `skills`,
    `workflows`, `orchestration`, `prompts`, or `tooling`) and write an

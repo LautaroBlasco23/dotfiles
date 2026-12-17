@@ -79,12 +79,12 @@ Workflow notes:
 
 ## Opencode Agents
 
-- **main** — the single primary agent, configured with `opencode-go/deepseek-v4.1-flash`. It owns the user's objective end to end, delegates to specialized subagents when useful, validates results, and delivers the outcome.
+- **main** — the single primary agent, configured with `opencode-go/deepseek-v4.1-flash`. It owns the user's objective end to end, creates an implementation plan (task roadmap) assigning steps to agents, acts as orchestrator, delegates substantive steps via the `subagent-usage` skill, validates results, and delivers the outcome.
 
 Shared agent definitions in `agents/` are installed into both OpenCode and Claude
 Code agent directories and are used as subagents:
 
-- **agent-reviewer** — reviews completed agent executions and captures reusable AI-setup knowledge in `.memory/`. Not a code reviewer; never modifies active configurations.
+- **agent-reviewer** — reviews completed agent executions and captures reusable AI-setup knowledge in `.memory/`, including which agents and models were effective for which tasks. Not a code reviewer; never modifies active configurations.
 - **orchestrator** and **synthesizer** — coordinate and consolidate the five-stage SDLC workflow in `workflows/default-software-development/`.
 - **planning-agent**, **requirements-analysis-agent**, **design-agent**, **development-agent**, **testing-agent** — the dedicated SDLC stage agents.
 
@@ -92,7 +92,7 @@ Code agent directories and are used as subagents:
 
 ## Skills vs Workflows
 
-- **Skills** (`skills/`) are task-specific capabilities and procedures. They are auto-discovered by the agent tools from the synced skills directories.
+- **Skills** (`skills/`) are task-specific capabilities and procedures. They are auto-discovered by the agent tools from the synced skills directories. The `subagent-usage` skill is the main agent's reference for searching the subagent table, creating focused subagents on the fly, and delegating implementation-plan steps.
 - **Workflows** (`workflows/`) are reusable multi-agent execution architectures (phases, agent roles, delegation, context transfer, synthesis, validation). They are synced to `~/.config/opencode/workflows` and `~/.claude/workflows` but are not auto-discovered: read a workflow's `WORKFLOW.md` when a task matches it. See `workflows/README.md` and `workflows/default-software-development/WORKFLOW.md`.
 
 ---
