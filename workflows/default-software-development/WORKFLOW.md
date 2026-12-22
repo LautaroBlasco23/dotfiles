@@ -15,6 +15,7 @@ agents:
   - design-agent
   - development-agent
   - testing-agent
+  - test-auditor
   - synthesizer
   - agent-reviewer
 skills: []
@@ -82,6 +83,8 @@ the agent environments:
 - `development-agent` — stage 4: implementation, unit tests, integrated changes.
 - `testing-agent` — stage 5: independent evaluation, test execution, defects, and
   quality assessment.
+- `test-auditor` — read-only test quality audit: classifies existing tests and
+  reports evidence-backed findings; triggered when tests are added or modified.
 - `synthesizer` — cross-stage coherence and final delivery
   validation.
 - `agent-reviewer` — final phase: evaluates agent execution and captures reusable
@@ -134,13 +137,16 @@ the agent environments:
 - **Responsibilities:** translate design into implementation tasks, write
   production-quality code, follow repository conventions, implement components
   and integrations, write unit tests, review quality, integrate changes, handle
-  implementation defects, and maintain consistency with requirements/design.
+  implementation defects, and maintain consistency with requirements/design. When
+  tests are added or modified, invoke the read-only `test-auditor` and address
+  blocking findings before considering test work complete.
 - **Output artifact:** `execution/development.md` plus the implemented code and
   unit tests in the task workspace.
 - **Delegation:** may delegate bounded implementation tasks to specialized
   subagents with explicit ownership, context, completion criteria, and conflict
   avoidance; validate contributions before integration.
-- **Gate:** implemented source, unit tests, integrated components, summary of work
+- **Gate:** implemented source, unit tests audited by `test-auditor` (report or
+  explicit no-blocking-findings result), integrated components, summary of work
   and known limitations.
 
 ### Stage 5 — Testing
@@ -151,11 +157,13 @@ the agent environments:
 - **Responsibilities:** review implementation against the SRS and design; execute
   unit, integration, system, and UAT tests where applicable; identify functional
   defects and regressions; evaluate non-functional requirements; verify edge cases
-  and failure scenarios; report coverage and unresolved issues.
+  and failure scenarios; report coverage and unresolved issues. When tests are
+  added or modified, ensure the read-only `test-auditor` audits them and include
+  its findings and verdict in the quality assessment.
 - **Output artifact:** `execution/testing.md`
 - **Gate:** test strategy/results, defect reports, requirements-to-test
-  traceability, regression findings, coverage where available, final quality
-  assessment.
+  traceability, regression findings, coverage where available, test-auditor
+  findings, final quality assessment.
 - **Feedback loops:** defects are routed by the Orchestrator to the responsible
   stage (Development, Design, or Requirements Analysis), then affected downstream
   stages are revisited.

@@ -14,6 +14,7 @@ name a skill — match what they mean, not the exact words they type.
 - Multi-section or complex response — implementation plan, refactor, large feature, changes applied, investigation/review, design decision, postmortem/ADR → **complex-response**
 - Diagram, visualization, architecture or flow chart → **diagram**
 - Delegating work, choosing a subagent, or creating one on the fly → **subagent-usage**
+- Adding, modifying, reviewing, or working around tests → **test-auditor** — run the read-only `test-auditor` subagent to audit test quality and confirm the tests are approved before considering test work complete
 - `/plan-file` or "save the plan to a file" → **plan-file** — explicit invocation only; never auto-load
 - `/sleep` or "run the sleep review" → **sleep** — explicit invocation only; meta-level review of accumulated AI setup knowledge
 - Multi-agent software development lifecycle work → the **default-software-development** workflow in `workflows/`
@@ -97,6 +98,10 @@ data-loss protection, accessibility, or compatibility.
 
 Inspect the diff and verify the result with appropriate tests or checks.
 Never claim success without evidence.
+
+Tests you add or change are audited by the read-only `test-auditor` before the
+work is considered complete; resolve blocking findings or record why the user
+accepted them.
 
 Think in guardrails to avoid introducing bugs: create the necessary tests and
 suggest better quality checks when useful.

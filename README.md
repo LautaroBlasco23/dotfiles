@@ -85,6 +85,7 @@ Shared agent definitions in `agents/` are installed into both OpenCode and Claud
 Code agent directories and are used as subagents:
 
 - **agent-reviewer** — reviews completed agent executions and captures reusable AI-setup knowledge in `.memory/`, including which agents and models were effective for which tasks. Not a code reviewer; never modifies active configurations.
+- **test-auditor** — read-only test suite quality auditor. Inspects, evaluates, classifies, and reports on existing tests (weak, tautological, redundant, over-mocked, implementation-coupled, flaky, misleading, or low-value) with evidence-backed recommendations. Never creates, edits, or deletes tests; triggered after tests are added or modified and before test work is considered complete, following the `test-auditor` skill.
 - **orchestrator** and **synthesizer** — coordinate and consolidate the five-stage SDLC workflow in `workflows/default-software-development/`.
 - **planning-agent**, **requirements-analysis-agent**, **design-agent**, **development-agent**, **testing-agent** — the dedicated SDLC stage agents.
 
