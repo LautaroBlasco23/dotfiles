@@ -39,16 +39,17 @@ discovers something reusable.
 ```
 
 - `observations/` contains evidence-backed knowledge collected from completed
-  agent executions. Categories mirror the component the finding could improve.
-  Use `general` for cross-cutting findings without a better category.
+  agent executions or explicit user `remember` requests. Categories mirror the
+  component the finding could improve. Use `general` for cross-cutting findings
+  without a better category.
 - `suggestions/` contains actionable proposals. Nothing in this directory is an
   active configuration and nothing becomes active automatically.
 - `reviews/` contains dated system-level analysis reports produced by `/sleep`.
 - `index.md` is the human-maintained overview of observations, suggestions, and
   reviews. Update it whenever memory entries are added or changed.
 
-The `/sleep` skill and `memory-capture` skill are active skills and live in the
-dotfiles `skills/` directory, not here.
+The `/sleep`, `remember`, and `memory-capture` skills are active skills and live
+in the dotfiles `skills/` directory, not here.
 
 ## Finding the repository at runtime
 
@@ -181,17 +182,33 @@ Agents must never approve or implement their own suggestions, and knowledge
 capture must never modify active agents, skills, workflows, prompts, or global
 configurations.
 
+## Explicit remember requests
+
+When the user asks an agent to remember something from a conversation (for
+example their feedback on diagrams, how the diagrams were made, what
+information mattered, or how it was organized), the `remember` skill converts
+the conversation into reusable observations under `.memory/observations/`
+using the same formats and boundaries described above. The capture can be
+delegated to the Agent Reviewer subagent or performed by the main agent
+following `memory-capture`. Entries record user feedback, preferences,
+decisions, and reusable methods rather than transcripts or project details. No
+active configuration is changed, and the saved observations remain available
+for later `/sleep` analysis.
+
 ## Workflow
 
 1. Agents perform work.
-2. The Agent Reviewer analyzes completed executions, extracts reusable findings,
-   and uses the `memory-capture` skill to save observations and concrete
-   `pending` suggestions.
-3. `/sleep` periodically reads the active setup, **all** accumulated observations,
+2. Users can also explicitly ask an agent to remember conversation learnings
+   with the `remember` skill, which saves reusable observations for later
+   processing.
+3. The Agent Reviewer analyzes completed executions and explicit remember
+   requests, extracts reusable findings, and uses the `memory-capture` skill to
+   save observations and concrete `pending` suggestions.
+4. `/sleep` periodically reads the active setup, **all** accumulated observations,
    and existing suggestions; it identifies cross-execution patterns and writes
    consolidated, actionable `pending` suggestions plus a dated report in `reviews/`.
-4. A human reviews proposals and decides approve/reject.
-5. Approved proposals are implemented in active directories, validated, and
+5. A human reviews proposals and decides approve/reject.
+6. Approved proposals are implemented in active directories, validated, and
    marked `implemented` with a reference to the original suggestion.
 
 ## Constraints

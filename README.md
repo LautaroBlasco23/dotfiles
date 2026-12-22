@@ -106,7 +106,7 @@ transcripts. It is **gitignored and not synced**: only applied AI setup changes
 are committed to the repository, while memory is created locally from sessions and
 setups.
 
-- `.memory/observations/` — reusable findings captured from completed agent work.
+- `.memory/observations/` — reusable findings captured from completed agent work or explicit `remember` requests.
 - `.memory/suggestions/` — proposed improvements with `status: pending` until a human approves them.
 - `.memory/reviews/` — dated reports written by `/sleep`.
 - `.memory/index.md` — index of memory entries.
@@ -116,6 +116,13 @@ Meaningful executions can invoke the **agent-reviewer** subagent (using the
 Complex workflows include a final Agent Reviewer phase. Agents never modify active
 configurations or approve their own suggestions. The memory directory structure is
 created on demand when first used.
+
+When you want an agent to remember something from a conversation — your feedback,
+preferences, how a diagram was made or organized, what information mattered — ask
+it to remember. The `remember` skill distills the reusable lessons and saves them
+as observations in `.memory/observations/` via `agent-reviewer` or the main agent
+using `memory-capture`, ready for later `/sleep` processing. It excludes
+transcripts and project-specific details and never edits active configurations.
 
 Run the meta-level review from the dotfiles repository with:
 

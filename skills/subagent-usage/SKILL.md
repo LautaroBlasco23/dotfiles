@@ -33,7 +33,7 @@ enough context to succeed, validates the results, and integrates them.
 | `testing-agent` | Shared `agents/` | Stage 5: independent evaluation, test execution, defects, and quality findings | Needs requirements, design, and implementation |
 | `test-auditor` | Shared `agents/` | Read-only audit of existing test quality: weak, tautological, redundant, over-mocked, implementation-coupled, flaky, misleading, or low-value tests, with classifications and evidence-backed recommendations | Never creates or edits tests or production code; trigger when tests are added, modified, or worked around, and before test work is considered complete |
 | `synthesizer` | Shared `agents/` | Cross-stage coherence checks and final delivery report | Validates and synthesizes; does not rewrite stage outputs |
-| `agent-reviewer` | Shared `agents/` | Reviewing completed executions and capturing reusable AI-setup knowledge in `.memory/` | Not a code reviewer; never modifies active configurations |
+| `agent-reviewer` | Shared `agents/` | Reviewing completed executions or explicit `remember` requests and capturing reusable AI-setup knowledge in `.memory/` | Not a code reviewer; never modifies active configurations |
 
 `main` is the primary agent, not a subagent. Keep this table in sync with the
 actual agent definitions in `agents/`, `opencode/agents/`, and each platform's
