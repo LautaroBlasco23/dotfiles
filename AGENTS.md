@@ -11,11 +11,9 @@ name a skill — match what they mean, not the exact words they type.
 
 - Implementation work on a feature or fix → **worktrees-flow**
 - Open, create, or describe a PR → **pr**
-- Explain a change as a story (PR description, postmortem, ADR) → **narrative**
+- Multi-section or complex response — implementation plan, refactor, large feature, changes applied, investigation/review, design decision, postmortem/ADR → **complex-response**
 - Diagram, visualization, architecture or flow chart → **diagram**
-- Presenting a list of items (files, tests, PRs, worktrees, todos) → **lists**
 - Delegating work, choosing a subagent, or creating one on the fly → **subagent-usage**
-- `/simple` or "use simple" → **simple** — explicit invocation only; never auto-load
 - `/plan-file` or "save the plan to a file" → **plan-file** — explicit invocation only; never auto-load
 - `/sleep` or "run the sleep review" → **sleep** — explicit invocation only; meta-level review of accumulated AI setup knowledge
 - Multi-agent software development lifecycle work → the **default-software-development** workflow in `workflows/`

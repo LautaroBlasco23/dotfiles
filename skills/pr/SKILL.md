@@ -13,6 +13,11 @@ description: >-
 Every PR description uses this fixed structure. Only **Simplified** is always
 visible; every other section is wrapped in a collapsible `<details>` block.
 
+This fixed layout overrides the generic overview/breakdown layout of the
+`complex-response` skill, while inheriting its overview/breakdown principles
+(lead with the result, traceable detail, never drop facts) and its narrative
+change-story sections.
+
 Gather the material first (diff, test runs, related issues), then write the
 description in this order:
 
@@ -61,7 +66,8 @@ Rules:
 
 ## Section: Simplified
 
-Follow the `simple` skill: plain words, lead with the result, no filler.
+Follow the `complex-response` skill's overview principles: plain words, lead
+with the result, no filler.
 
 - 1–4 sentences describing what the PR introduces and why it matters.
 - Written for anyone scanning the PR list: no jargon the reader can't infer,
@@ -70,8 +76,9 @@ Follow the `simple` skill: plain words, lead with the result, no filler.
 
 ## Section: Detailed
 
-Follow the `narrative` skill: tell the story a reader who wasn't there can
-follow. Use its labeled sections as sub-headings, in order:
+Follow the `complex-response` skill's narrative change-story sections: tell the
+story a reader who wasn't there can follow. Use its labeled sections as
+sub-headings, in order:
 
 - **Context** — what the reader is standing in.
 - **Problem** — what wasn't working and why it mattered.
@@ -80,9 +87,10 @@ follow. Use its labeled sections as sub-headings, in order:
 - **Implementation** — what changed at a story level.
 - **Outcome** — what improved, trade-offs, follow-ups.
 
-Rules inherited from `narrative`: drop sections with nothing to say (never
-write "N/A" or pad), facts over adjectives ("reduces p99 from 820ms to 140ms"),
-past tense for what changed, present tense for what is, one idea per section.
+Rules inherited from `complex-response`: drop sections with nothing to say
+(never write "N/A" or pad), facts over adjectives ("reduces p99 from 820ms to
+140ms"), past tense for what changed, present tense for what is, one idea per
+section.
 
 ## Section: Implementation details
 
