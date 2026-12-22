@@ -16,6 +16,7 @@ name a skill — match what they mean, not the exact words they type.
 - Delegating work, choosing a subagent, or creating one on the fly → **subagent-usage**
 - Adding, modifying, reviewing, or working around tests → **test-auditor** — run the read-only `test-auditor` subagent to audit test quality and confirm the tests are approved before considering test work complete
 - `/plan-file` or "save the plan to a file" → **plan-file** — explicit invocation only; never auto-load
+- `/html-report` or an explicit request for an HTML report → **html-report** — explicit invocation only; present an investigation, implementation idea, plan, or workflow as a self-contained offline HTML report and open it in the browser; never auto-load
 - `/sleep` or "run the sleep review" → **sleep** — explicit invocation only; meta-level review of accumulated AI setup knowledge
 - "remember this", "remember what we discussed", "save this to memory", or `@remember` → **remember** — explicit request only; save reusable conversation learnings in `.memory/` for later processing
 - Multi-agent software development lifecycle work → the **default-software-development** workflow in `workflows/`
