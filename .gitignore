@@ -35,3 +35,7 @@ node_modules/
 
 # Local AI setup memory (runtime knowledge from sessions, not applied config)
 /.memory/
+
+# Python bytecode artifacts
+__pycache__/
+*.pyc
